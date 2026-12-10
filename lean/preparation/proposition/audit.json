@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound includes two and three. Zero and one fall outside the source and the Lean implication.",
+      "clause": "summand-count",
+      "conclusion": "Each allowed summand count must satisfy the four-point realization assertion with its own diameter bound.",
+      "definitions": "The source integer counts a finite number of summands. Under its lower bound the natural number binder has exactly the same admissible counts.",
+      "dependencies": "The count condition uses natural number order. The source location is the question in section 10.2 on page 79.",
+      "hypotheses": "The implication requires at least two summands, as in the question following the proof of Corollary 10.5.",
+      "nonvacuity": "Two is an admissible count, with four-element sets such as the first four nonnegative integers available as inputs.",
+      "quantifiers": "The binder ranges over every natural number of summands before the input set is chosen.",
+      "scope_and_credit": "Henry Shin poses this universal question after the proof of Corollary 10.5. The target records the affirmative proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input has unrestricted integer coordinates, including zero and negative values, and the size guard is exactly four.",
+      "clause": "input-set",
+      "conclusion": "Every admissible input contributes its ordinary sumset cardinality to the realization requirement.",
+      "definitions": "A finite set of integers has distinct members, and its cardinality is the number of those members.",
+      "dependencies": "Section 1 on page 3 defines the spectrum over integer sets. Section 10.2 specializes it to four members.",
+      "hypotheses": "Exactly four distinct integers are required. Negative entries and sets with nontrivial common divisors are admissible.",
+      "nonvacuity": "The set consisting of zero, one, two, and three satisfies the input size guard for every permitted count.",
+      "quantifiers": "For every admissible summand count the target quantifies over all finite integer sets before choosing a witness.",
+      "scope_and_credit": "Shin adopts Nathanson’s spectrum framework and asks here about the four-member case at the specified endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint is six at two summands and eleven at three. These agree with the initial equalities of Corollary 10.5.",
+      "clause": "diameter-endpoint",
+      "conclusion": "The resulting natural bound is cast to an integer for use as the upper endpoint of the closed interval.",
+      "definitions": "Natural number choose computes the binomial coefficient, and the remainder test adds one precisely for an odd count.",
+      "dependencies": "Theorem 10.3 on page 76 provides the formula and the lower bound for the diameter realizing the maximal size.",
+      "hypotheses": "The admissible summand count is at least two. Parity partitions the admissible counts into two cases.",
+      "nonvacuity": "The bound is always at least six, so the permitted interval itself contains four distinct integers.",
+      "quantifiers": "The same endpoint computed from the fixed summand count applies to every input and witness for that count.",
+      "scope_and_credit": "Shin proves the optimal bound for the maximal size and asks whether the same bound suffices for the entire spectrum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and the upper endpoint are both permitted. Membership of zero is optional, as in Shin’s definition of the diameter parameter.",
+      "clause": "output-set",
+      "conclusion": "The witness supplies a bounded representative whose ordinary sumset cardinality satisfies the next clause.",
+      "definitions": "The witness is a finite integer set. The finite closed interval comprises every integer from zero through the prescribed upper bound.",
+      "dependencies": "Section 10.2 on page 78 defines the spectrum of witnesses using integer subsets of the same interval.",
+      "hypotheses": "The witness has exactly four elements, all belonging to that closed interval. The bound applies to each witness element.",
+      "nonvacuity": "For every admissible count the first four nonnegative integers satisfy the interval and size conditions on a candidate.",
+      "quantifiers": "The existential witness follows the universal input set, so the witness can depend on the summand count and the input.",
+      "scope_and_credit": "Shin defines the diameter using the zero-based closed interval and relates it to Nathanson’s positive-label interval convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated use of the same member is allowed. The degree-zero singleton convention agrees with the additive recursion outside the target range.",
+      "clause": "sumset-operation",
+      "conclusion": "Both cardinalities count distinct values of ordinary sums with the same number of summands.",
+      "definitions": "Repeated pointwise addition of a finite set enumerates sums with repetition. Finite set cardinality counts each resulting integer once.",
+      "dependencies": "Section 1 on page 3 specifies ordinary iterated addition. Mathlib finite set pointwise addition supplies the Lean operation.",
+      "hypotheses": "The frozen question applies the operation to the four-element input and witness at the same count of at least two.",
+      "nonvacuity": "For every admissible count and four-element set, choosing one member in every summand position supplies a sum.",
+      "quantifiers": "Each ordinary sum uses exactly the given number of summands. Each position can independently take any member of the relevant set.",
+      "scope_and_credit": "Shin states the ordinary sumset convention in the introduction and uses it in the spectrum underlying the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximal cardinality is already attained at the endpoint by Theorem 10.3. The same equality requires realization of every other attainable size.",
+      "clause": "cardinality-conclusion",
+      "conclusion": "The equality gives inclusion of the unrestricted spectrum in the bounded spectrum. The reverse inclusion holds because bounded integer sets are integer sets.",
+      "definitions": "Each side is the number of elements of its ordinary iterated sumset. The same summand count is used on both sides.",
+      "dependencies": "The definition on page 78 and Corollary 10.5 supply the equivalence with equality of the least diameter and the prescribed endpoint.",
+      "hypotheses": "The input ranges over all four-element integer sets, and the witness has four elements in the prescribed closed interval.",
+      "nonvacuity": "A maximal cardinality is attained and the smallest cardinality is attained by arithmetic progressions. The assertion addresses every attainable size in between as well.",
+      "quantifiers": "The equality is required for the witness chosen for every admissible input and every admissible summand count.",
+      "scope_and_credit": "The universal compression question belongs to Henry Shin. The later Trureturing declaration supplies a refutation of its affirmative proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "083c70eb606378979236a8e42381bab0b52bd20486dc6e0f8f9eba3e2a2245c4",
+  "repository": "lean4human/L4H-20261210-232951-9003-ShinFourPointSumsetCompression",
+  "reviewer_operation": "site-review-qZRQp_zDLl3K2DCNo1PEOaweof8wddpz2QIYIHVNMmA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source defines the ordinary iterated sumset on page 3, the parity-dependent endpoint on page 76, and the universal diameter on page 78. On page 79 Shin asks whether the lower bound of Corollary 10.5 is always attained. Its attainment requires every unrestricted cardinality to appear in the permitted interval. The converse spectrum inclusion follows from containment of the underlying classes of sets. The maximal size already appears at this endpoint by Theorem 10.3, so the equivalent wording about every nonmaximal label gives the same full proposition. The frozen manuscript and Lean cover the summand count, both set sizes, the exact interval and its parity correction, repeated addition, and equality of cardinalities.",
+  "source_digest": "42d85f8a88cd4a7e3e83b325eb696fee6c71ab4189c92040bb7b77f10919ba90",
+  "target_id": "proposition"
+}
