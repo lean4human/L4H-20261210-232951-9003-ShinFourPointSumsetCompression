@@ -24,6 +24,30 @@
           "value": "问题询问，实现最大和集基数所需的最短区间，是否也能实现其余所有可达基数。肯定回答将对每个加数个数确定实现全部基数所需的最小直径。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints of the witness interval are included. The source gives equality at counts two and three. The odd case adds one to the binomial coefficient, while the even case uses the coefficient alone.",
+        "correspondence": {
+          "conclusion": "For each input and count there exists a permitted witness with equal iterated sumset cardinality. Bounded witnesses belong to the unrestricted class, so the realization condition gives equality of the two spectra.",
+          "correspondence": "The natural binder and lower bound capture the allowed counts. Finite integer sets and their cardinalities capture distinct members. The closed interval, parity correction, and repeated pointwise addition encode the permitted witnesses and comparison exactly.",
+          "definitions": "Section 1 defines repeated pointwise addition with repetition and the spectrum of distinct sum counts. Theorem 10.3 gives the binomial bound plus one at odd counts. Section 10.2 defines the minimum diameter through the closed interval from zero.",
+          "hypotheses": "The summand count is an integer at least two. Each input is an arbitrary four-element integer set, and each candidate witness is a four-element integer set in the prescribed closed interval.",
+          "reviewer": "site-review-qZRQp_zDLl3K2DCNo1PEOaweof8wddpz2QIYIHVNMmA",
+          "scope": "The target is the affirmative proposition for Shin’s original endpoint question. Its conclusion concerns cardinality only and ranges over all allowed summand counts and all attainable four-point sizes.",
+          "source_statement": "The unnumbered paragraph on page 79 of the first arXiv version asks whether the universal four-point compression diameter equals the optimal diameter for the maximal size for every summand count of at least two."
+        },
+        "dependencies": "The mathematical reading uses section 1, Theorem 10.3, and section 10.2 through Corollary 10.5. The target uses Mathlib natural arithmetic, integer finite intervals, finite cardinality, and repeated pointwise addition.",
+        "domains": "Summand counts are natural numbers at least two. Both sets have exactly four distinct integer elements, and only the witness is constrained to the closed nonnegative interval.",
+        "evidence": {
+          "audit_sha256": "471ec1b56f118fa3f755d99ee37625cf481cf9639d59d419951109f1d423e063",
+          "owner_pull_request": 1,
+          "proposal_sha256": "083c70eb606378979236a8e42381bab0b52bd20486dc6e0f8f9eba3e2a2245c4"
+        },
+        "nonvacuity": "The first four nonnegative integers form an input at each allowed count and satisfy the candidate interval bounds. The equality of sumset cardinalities is the substantive additional obligation.",
+        "preparer": "site-publication-99fb2ce142bdc7a5ae82b7e7d3ad72506c6fa746",
+        "reviewer": "site-review-qZRQp_zDLl3K2DCNo1PEOaweof8wddpz2QIYIHVNMmA",
+        "source_sha256": "42d85f8a88cd4a7e3e83b325eb696fee6c71ab4189c92040bb7b77f10919ba90",
+        "target_digest": "7c09d6e1cc9f38e824e68d89b392f334012915e3f045df7b109c13ffc75c571f"
+      },
       "source": {
         "authors": [
           "Henry Shin"
@@ -34,7 +58,7 @@
         "revision": "99fb2ce142bdc7a5ae82b7e7d3ad72506c6fa746",
         "sha256": "42d85f8a88cd4a7e3e83b325eb696fee6c71ab4189c92040bb7b77f10919ba90"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c09d6e1cc9f38e824e68d89b392f334012915e3f045df7b109c13ffc75c571f"
     }
   }
