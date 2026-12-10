@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232951-9003-ShinFourPointSumsetCompression",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $h\\ge 2$, put $D_h^{\\max}=\\binom{h+2}{2}+\\mathbf{1}_{2\\nmid h}$. Is it true that for every such $h$ and every four-element set $A\\subseteq\\mathbb Z$, there exists a four-element set $B\\subseteq[0,D_h^{\\max}]\\cap\\mathbb Z$ with $|hB|=|hA|$?",
+          "title": "Shin’s four-point sumset compression question",
+          "value": "The question asks whether the smallest interval that realizes the largest sumset size also realizes every other attainable size. A positive answer would determine the universal diameter exactly for each number of summands."
+        },
+        "zh": {
+          "statement": "对整数 $h\\ge 2$，令 $D_h^{\\max}=\\binom{h+2}{2}+\\mathbf{1}_{2\\nmid h}$。对每个这样的 $h$ 和任意四元集合 $A\\subseteq\\mathbb Z$，是否都存在四元集合 $B\\subseteq[0,D_h^{\\max}]\\cap\\mathbb Z$，使得 $|hB|=|hA|$？",
+          "title": "Shin 的四元整数集和集压缩问题",
+          "value": "问题询问，实现最大和集基数所需的最短区间，是否也能实现其余所有可达基数。肯定回答将对每个加数个数确定实现全部基数所需的最小直径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Henry Shin"
+        ],
+        "locator": "arXiv:2609.01690v1, §10.2, p. 79, unnumbered question after Corollary 10.5 and equation (193). See §1, p. 3 for the ordinary iterated sumset, and Theorem 10.3, p. 76 for the endpoint formula.",
+        "path": "README.md",
+        "prior_credit": "Henry Shin posed the endpoint equality and proved the exact minimum diameter for the largest attainable size in Theorem 10.3. Corollary 10.5 gives the lower and upper bounds for the diameter needed to realize all four-point sumset sizes. It uses the compression parameter in Nathanson’s earlier work, with the convention adjusted from interval size to diameter.",
+        "revision": "99fb2ce142bdc7a5ae82b7e7d3ad72506c6fa746",
+        "sha256": "42d85f8a88cd4a7e3e83b325eb696fee6c71ab4189c92040bb7b77f10919ba90"
+      },
+      "state": "preparing",
+      "target_digest": "7c09d6e1cc9f38e824e68d89b392f334012915e3f045df7b109c13ffc75c571f"
+    }
+  }
 }
