@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $h\\ge 2$",
+      "id": "summand-count",
+      "lean_fragment": "∀ h : ℕ, 2 ≤ h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such $h$ and every four-element set $A\\subseteq\\mathbb Z$",
+      "id": "input-set",
+      "lean_fragment": "∀ A : Finset ℤ, A.card = 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D_h^{\\max}=\\binom{h+2}{2}+\\mathbf{1}_{2\\nmid h}$",
+      "id": "diameter-endpoint",
+      "lean_fragment": "↑(Nat.choose (h+2) 2 + if h % 2 = 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a four-element set $B\\subseteq[0,D_h^{\\max}]\\cap\\mathbb Z$",
+      "id": "output-set",
+      "lean_fragment": "∃ B : Finset ℤ, B.card = 4 ∧\n      B ⊆ Finset.Icc 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite integer set $A$, the ordinary $h$-fold sumset is $hA=\\{a_1+\\cdots+a_h\\mid a_1,\\ldots,a_h\\in A\\}$. Repetitions among the summands are allowed and equal sums count once.",
+      "id": "sumset-operation",
+      "lean_fragment": "(nsmulRec h B).card = (nsmulRec h A).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $|hB|=|hA|$?",
+      "id": "cardinality-conclusion",
+      "lean_fragment": "(nsmulRec h B).card = (nsmulRec h A).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-99fb2ce142bdc7a5ae82b7e7d3ad72506c6fa746",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for a four-element set in the closed interval from zero to that diameter for every four-element integer input. The ordinary iterated sumsets must have equal numbers of distinct sums, with repeated summands allowed.",
+      "credit": "Henry Shin posed this question and established the optimal diameter for the largest size. Melvyn B. Nathanson introduced the earlier compression framework. The Trureturing project supplies the subsequent formal refutation.",
+      "motivation": "Realizing the largest four-point sumset size needs a certain minimum diameter. Shin asks whether that same diameter also suffices to realize every attainable size for each summand count of at least two.",
+      "statement": "For an integer $h\\ge 2$, put $D_h^{\\max}=\\binom{h+2}{2}+\\mathbf{1}_{2\\nmid h}$. Is it true that for every such $h$ and every four-element set $A\\subseteq\\mathbb Z$, there exists a four-element set $B\\subseteq[0,D_h^{\\max}]\\cap\\mathbb Z$ with $|hB|=|hA|$?",
+      "title": "Shin’s four-point sumset compression question"
+    },
+    "zh": {
+      "contribution": "命题要求对每个四元整数集，在从零到该直径的闭区间内选出另一个四元整数集。普通重和集允许重复选取加数，两集合所得不同和值的个数必须相等。",
+      "credit": "亨利·辛提出这一问题，并证明实现最大基数所需的最小直径。梅尔文·内桑森提出了较早的压缩框架。Trureturing 项目随后给出了形式化否证。",
+      "motivation": "实现四元整数集重和集的最大基数需要一定的最小直径。对每个至少为二的加数个数，亨利·辛询问同一直径是否也足以实现每一种可达基数。",
+      "statement": "对整数 $h\\ge 2$，令 $D_h^{\\max}=\\binom{h+2}{2}+\\mathbf{1}_{2\\nmid h}$。对每个这样的 $h$ 和任意四元集合 $A\\subseteq\\mathbb Z$，是否都存在四元集合 $B\\subseteq[0,D_h^{\\max}]\\cap\\mathbb Z$，使得 $|hB|=|hA|$？",
+      "title": "Shin 的四元整数集和集压缩问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232951-9003-ShinFourPointSumsetCompression",
+  "review_scope": {
+    "boundary_cases": "Both endpoints of the witness interval are included. The source gives equality at counts two and three. The odd case adds one to the binomial coefficient, while the even case uses the coefficient alone.",
+    "correspondence": {
+      "conclusion": "For each input and count there exists a permitted witness with equal iterated sumset cardinality. Bounded witnesses belong to the unrestricted class, so the realization condition gives equality of the two spectra.",
+      "correspondence": "The natural binder and lower bound capture the allowed counts. Finite integer sets and their cardinalities capture distinct members. The closed interval, parity correction, and repeated pointwise addition encode the permitted witnesses and comparison exactly.",
+      "definitions": "Section 1 defines repeated pointwise addition with repetition and the spectrum of distinct sum counts. Theorem 10.3 gives the binomial bound plus one at odd counts. Section 10.2 defines the minimum diameter through the closed interval from zero.",
+      "hypotheses": "The summand count is an integer at least two. Each input is an arbitrary four-element integer set, and each candidate witness is a four-element integer set in the prescribed closed interval.",
+      "reviewer": "site-review-qZRQp_zDLl3K2DCNo1PEOaweof8wddpz2QIYIHVNMmA",
+      "scope": "The target is the affirmative proposition for Shin’s original endpoint question. Its conclusion concerns cardinality only and ranges over all allowed summand counts and all attainable four-point sizes.",
+      "source_statement": "The unnumbered paragraph on page 79 of the first arXiv version asks whether the universal four-point compression diameter equals the optimal diameter for the maximal size for every summand count of at least two."
+    },
+    "dependencies": "The mathematical reading uses section 1, Theorem 10.3, and section 10.2 through Corollary 10.5. The target uses Mathlib natural arithmetic, integer finite intervals, finite cardinality, and repeated pointwise addition.",
+    "domains": "Summand counts are natural numbers at least two. Both sets have exactly four distinct integer elements, and only the witness is constrained to the closed nonnegative interval.",
+    "nonvacuity": "The first four nonnegative integers form an input at each allowed count and satisfy the candidate interval bounds. The equality of sumset cardinalities is the substantive additional obligation.",
+    "preparer": "site-publication-99fb2ce142bdc7a5ae82b7e7d3ad72506c6fa746",
+    "reviewer": "site-review-qZRQp_zDLl3K2DCNo1PEOaweof8wddpz2QIYIHVNMmA",
+    "source_sha256": "42d85f8a88cd4a7e3e83b325eb696fee6c71ab4189c92040bb7b77f10919ba90",
+    "target_digest": "7c09d6e1cc9f38e824e68d89b392f334012915e3f045df7b109c13ffc75c571f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Henry Shin"
+    ],
+    "locator": "arXiv:2609.01690v1, §10.2, p. 79, unnumbered question after Corollary 10.5 and equation (193). See §1, p. 3 for the ordinary iterated sumset, and Theorem 10.3, p. 76 for the endpoint formula.",
+    "path": "README.md",
+    "prior_credit": "Henry Shin posed the endpoint equality and proved the exact minimum diameter for the largest attainable size in Theorem 10.3. Corollary 10.5 gives the lower and upper bounds for the diameter needed to realize all four-point sumset sizes. It uses the compression parameter in Nathanson’s earlier work, with the convention adjusted from interval size to diameter.",
+    "revision": "99fb2ce142bdc7a5ae82b7e7d3ad72506c6fa746",
+    "sha256": "42d85f8a88cd4a7e3e83b325eb696fee6c71ab4189c92040bb7b77f10919ba90"
+  },
+  "source_digest": "42d85f8a88cd4a7e3e83b325eb696fee6c71ab4189c92040bb7b77f10919ba90",
+  "sources": {
+    "README.md": {
+      "sha256": "42d85f8a88cd4a7e3e83b325eb696fee6c71ab4189c92040bb7b77f10919ba90"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\ndef wishpool_target_prop : Prop :=\n  ∀ h : ℕ, 2 ≤ h → ∀ A : Finset ℤ, A.card = 4 →\n    ∃ B : Finset ℤ, B.card = 4 ∧\n      B ⊆ Finset.Icc 0 (↑(Nat.choose (h+2) 2 + if h % 2 = 1 then 1 else 0)) ∧\n      (nsmulRec h B).card = (nsmulRec h A).card\n",
+    "state": "preparing",
+    "target_digest": "7c09d6e1cc9f38e824e68d89b392f334012915e3f045df7b109c13ffc75c571f"
+  },
+  "target_id": "proposition"
+}
